@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BarrierefreiheitRouteImport } from './routes/barrierefreiheit'
+import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as EinrichtungRouteImport } from './routes/einrichtung'
+import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as VorhabenRouteImport } from './routes/vorhaben'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +26,19 @@ const BarrierefreiheitRoute = BarrierefreiheitRouteImport.update({
   path: '/barrierefreiheit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatenschutzRoute = DatenschutzRouteImport.update({
+  id: '/datenschutz',
+  path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EinrichtungRoute = EinrichtungRouteImport.update({
   id: '/einrichtung',
   path: '/einrichtung',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpressumRoute = ImpressumRouteImport.update({
+  id: '/impressum',
+  path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VorhabenRoute = VorhabenRouteImport.update({
@@ -38,34 +50,61 @@ const VorhabenRoute = VorhabenRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/barrierefreiheit': typeof BarrierefreiheitRoute
+  '/datenschutz': typeof DatenschutzRoute
   '/einrichtung': typeof EinrichtungRoute
+  '/impressum': typeof ImpressumRoute
   '/vorhaben': typeof VorhabenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/barrierefreiheit': typeof BarrierefreiheitRoute
+  '/datenschutz': typeof DatenschutzRoute
   '/einrichtung': typeof EinrichtungRoute
+  '/impressum': typeof ImpressumRoute
   '/vorhaben': typeof VorhabenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/barrierefreiheit': typeof BarrierefreiheitRoute
+  '/datenschutz': typeof DatenschutzRoute
   '/einrichtung': typeof EinrichtungRoute
+  '/impressum': typeof ImpressumRoute
   '/vorhaben': typeof VorhabenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/barrierefreiheit' | '/einrichtung' | '/vorhaben'
+  fullPaths:
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/einrichtung'
+    | '/impressum'
+    | '/vorhaben'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/barrierefreiheit' | '/einrichtung' | '/vorhaben'
-  id: '__root__' | '/' | '/barrierefreiheit' | '/einrichtung' | '/vorhaben'
+  to:
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/einrichtung'
+    | '/impressum'
+    | '/vorhaben'
+  id:
+    | '__root__'
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/einrichtung'
+    | '/impressum'
+    | '/vorhaben'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BarrierefreiheitRoute: typeof BarrierefreiheitRoute
+  DatenschutzRoute: typeof DatenschutzRoute
   EinrichtungRoute: typeof EinrichtungRoute
+  ImpressumRoute: typeof ImpressumRoute
   VorhabenRoute: typeof VorhabenRoute
 }
 
@@ -85,11 +124,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BarrierefreiheitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/datenschutz': {
+      id: '/datenschutz'
+      path: '/datenschutz'
+      fullPath: '/datenschutz'
+      preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/einrichtung': {
       id: '/einrichtung'
       path: '/einrichtung'
       fullPath: '/einrichtung'
       preLoaderRoute: typeof EinrichtungRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impressum': {
+      id: '/impressum'
+      path: '/impressum'
+      fullPath: '/impressum'
+      preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vorhaben': {
@@ -105,7 +158,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BarrierefreiheitRoute: BarrierefreiheitRoute,
+  DatenschutzRoute: DatenschutzRoute,
   EinrichtungRoute: EinrichtungRoute,
+  ImpressumRoute: ImpressumRoute,
   VorhabenRoute: VorhabenRoute,
 }
 export const routeTree = rootRouteImport

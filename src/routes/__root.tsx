@@ -119,6 +119,16 @@ function RootComponent() {
                   Erklärung zur Barrierefreiheit
                 </Link>
               </li>
+              <li>
+                <Link to="/impressum" className="underline">
+                  Impressum
+                </Link>
+              </li>
+              <li>
+                <Link to="/datenschutz" className="underline">
+                  Datenschutz
+                </Link>
+              </li>
             </ul>
           </nav>
           <p className="text-muted-foreground">
