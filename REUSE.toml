@@ -64,6 +64,7 @@ SPDX-License-Identifier = "MIT"
 path = [
   "src/routeTree.gen.ts",
   "public/favicon.ico",
+  "docs/Betrieb_Wartung_Verantwortung.pdf",
 ]
 SPDX-FileCopyrightText = "2026 IEI Immersive Education Ideations UG (haftungsbeschränkt)"
 SPDX-License-Identifier = "EUPL-1.2"
