@@ -6,9 +6,9 @@
  * der deutschen Verwaltung. Ausführbar mit `bun test`.
  */
 
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
-import type { Fallart } from "@/data/regelwerk";
+import { GELTUNG_ZWEITE_STUFE, type Fallart } from "@/data/regelwerk";
 import {
   ableitenSignale,
   einordnen,
@@ -248,13 +248,37 @@ describe("Zusätzliche Prüfungen", () => {
     expect(ergebnis.ampel).toBe("gelb");
     expect(texte(ergebnis.hinweise)).toContain("Profile von Personen");
   });
+});
 
-  test("Zweite Stufe der Verbote: nicht rot, Hinweis mit Geltungsdatum", () => {
-    const ergebnis = einordnen("neu", antworten({ verbotene_praktiken: ["intime_darstellungen"] }));
+describe("Zweite Stufe der Verbote: Einordnung hängt vom Stichtag ab", () => {
+  const fall = () => einordnen("neu", antworten({ verbotene_praktiken: ["intime_darstellungen"] }));
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("Geltungsdatum ist der 02.12.2026", () => {
+    expect(GELTUNG_ZWEITE_STUFE).toBe("2026-12-02");
+  });
+
+  test("vor dem Geltungsdatum: nicht rot, Hinweis mit Geltungsdatum", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T12:00:00Z"));
+    const ergebnis = fall();
     expect(ergebnis.ampel).not.toBe("rot");
+    expect(texte(ergebnis.ausloeser)).not.toContain("Verbotene Praktik");
     const hinweisText = texte(ergebnis.hinweise);
     expect(hinweisText).toContain("Gilt ab dem");
     expect(hinweisText).toContain("02.12.2026");
+  });
+
+  test("ab dem Geltungsdatum: rot, Auslöser verbotene Praktik, kein Geltungshinweis", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-02T00:00:00Z"));
+    const ergebnis = fall();
+    expect(ergebnis.ampel).toBe("rot");
+    expect(texte(ergebnis.ausloeser)).toContain("Verbotene Praktik");
+    expect(texte(ergebnis.hinweise)).not.toContain("Gilt ab dem 02.12.2026");
   });
 });
 
